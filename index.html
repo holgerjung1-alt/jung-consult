@@ -72,7 +72,8 @@
       text-decoration: none;
       font-size: 23px;
       font-weight: 500;
-      letter-spacing: 2px;
+      letter-spacing: 0.5px;
+      overflow-wrap: anywhere;
       transition: background 0.3s, border-color 0.3s;
     }
 
@@ -137,75 +138,11 @@
 
   <header>
     <h1>jung-consult</h1>
-    <div class="subtitle">AUTOMOBILE & BERATUNG</div>
+    <div class="subtitle">FAHRZEUGMARKT & UNTERNEHMENSBERATUNG</div>
     <a class="vcard-link" href="visitenkarte/">Digitale Visitenkarte</a>
   </header>
 
-  <main>
-    <nav class="brands" aria-label="Geschäftsbereiche"><a class="brand" href="#autohandel">Autohandel</a><a class="brand" href="#beratung">Unternehmensberatung</a></nav>
-
-    <section id="autohandel">
-      <h2>Entdecken Sie unsere Fahrzeuge</h2>
-
-      <div class="brands">
-        <a class="brand" href="porsche.html">
-          PORSCHE
-        </a>
-
-        <a class="brand" href="mercedes.html">
-          MERCEDES-BENZ
-        </a>
-
-        <a class="brand" href="volkswagen.html">
-          VOLKSWAGEN
-        </a>
-
-        <a class="brand" href="gmc.html">
-          GMC
-        </a>
-
-        <a class="brand" href="jeep.html">
-          JEEP
-        </a>
-      </div>
-    </section>
-
-    <section class="concept" id="partnerfahrzeuge">
-      <h2>Fahrzeugmarkt</h2>
-      <p>Unser Fahrzeugmarkt steht Privatpersonen, Werkstätten und Händlern offen. Externe Angebote werden mit dem tatsächlichen Verkäufer gekennzeichnet.</p>
-      <p>Derzeit sind noch keine externen Angebote freigegeben.</p><p><a class="vcard-link" href="mailto:info@jung-consult.de?subject=Fahrzeugangebot">Fahrzeug zur Veröffentlichung anfragen</a></p>
-    </section>
-    <section class="concept" id="beratung">
-      <h2>Unternehmensberatung</h2>
-      <p>Wir unterstützen Unternehmen bei ihrer digitalen Präsenz, der Gestaltung ihrer Prozesse und der Zusammenarbeit mit anderen Anbietern.</p>
-      <p>Unser Ziel: gemeinsame digitale Infrastruktur statt isolierter Einzellösungen.</p>
-      <a class="vcard-link" href="mailto:info@jung-consult.de?subject=Unternehmensberatung">Beratung anfragen</a>
-    </section>
-    <section class="concept">
-      <h2>Unser Konzept</h2>
-
-      <p>
-        Bei jung-consult stehen die Fahrzeuge
-        und ihr technischer Zustand im Mittelpunkt.
-      </p>
-
-      <p>
-        Wir beschäftigen uns insbesondere mit
-        Fahrzeugen, die technische Aufmerksamkeit
-        benötigen. Durch gezielte Prüfung,
-        fachgerechte Instandsetzung und sorgfältige
-        Vorbereitung schaffen wir die Grundlage
-        für einen transparenten Fahrzeugverkauf.
-      </p>
-
-      <p>
-        Unser Anspruch ist es, den tatsächlichen
-        technischen Zustand eines Fahrzeugs
-        nachvollziehbar darzustellen.
-      </p>
-    </section>
-
-  </main>
+  <main><nav class="brands" aria-label="Geschäftsbereiche"><a class="brand" href="fahrzeugmarkt.html">Fahrzeugmarkt</a><a class="brand" href="unternehmensberatung.html">Unternehmensberatung</a></nav></main>
 
   <footer>
     <p>© jung-consult – Automobile & Beratung</p>
@@ -218,64 +155,7 @@
   </footer>
 
 
-<script>
-async function ladeFahrzeuge() {
-  try {
-    const antwort = await fetch("fahrzeuge.json");
-    if (!antwort.ok) return;
 
-    const fahrzeuge = await antwort.json();
-    const sichtbare = fahrzeuge.filter(auto => auto.veroeffentlicht === true);
-    if (!sichtbare.length) return;
-
-    const bereich = document.createElement("section");
-    const titel = document.createElement("h2");
-    titel.textContent = "Unsere Fahrzeuge";
-    bereich.appendChild(titel);
-
-    for (const auto of sichtbare) {
-      const karte = document.createElement("article");
-
-      const name = document.createElement("h3");
-      name.textContent = auto.titel || "Fahrzeug";
-      karte.appendChild(name);
-
-      if (auto.fotos && auto.fotos.length) {
-        const bild = document.createElement("img");
-        bild.src = auto.fotos[0];
-        bild.alt = auto.titel || "Fahrzeug";
-        bild.style.maxWidth = "100%";
-        karte.appendChild(bild);
-      }
-
-      const info = document.createElement("p");
-      info.textContent =
-        (auto.modell || "") + " · " +
-        (auto.baujahr || "");
-      karte.appendChild(info);
-
-      if (auto.verkauft) {
-        const status = document.createElement("p");
-        status.textContent = "Verkauft";
-        karte.appendChild(status);
-      } else if (auto.preis != null) {
-        const preis = document.createElement("p");
-        preis.textContent =
-          Number(auto.preis).toLocaleString("de-DE") + " €";
-        karte.appendChild(preis);
-      }
-
-      bereich.appendChild(karte);
-    }
-
-    document.querySelector("main").appendChild(bereich);
-  } catch (fehler) {
-    console.error("Fahrzeugliste konnte nicht geladen werden", fehler);
-  }
-}
-
-ladeFahrzeuge();
-</script>
 
 </body>
 </html>
