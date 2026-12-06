@@ -139,6 +139,9 @@
     .brand:hover, .brand:focus-visible { border-color: #e74b50; }
     .vcard-link:focus-visible { outline: 2px solid #e74b50; outline-offset: 3px; }
     .concept h2::after { content: ""; display: block; width: 32px; height: 3px; margin: 10px auto; background: #c91d25; }
+ .brand::after { width: 48px; left: calc(50% - 24px); background: linear-gradient(to right,#050505 0 33.333%,#c91d25 33.333% 66.666%,#d4b879 66.666% 100%); }
+ .vcard-link, button { position: relative; padding-bottom: 18px; }
+ .vcard-link::after, button::after { content: ""; position: absolute; bottom: 5px; left: calc(50% - 18px); width: 36px; height: 3px; background: linear-gradient(to right,#050505 0 33.333%,#c91d25 33.333% 66.666%,#d4b879 66.666% 100%); }
 </style>
 </head>
 
