@@ -130,7 +130,16 @@
         font-size: 14px;
       }
     }
-  </style>
+  
+    /* jung-consult: Schwarz, Rot, Gold */
+    header h1 { color: #d4b879; }
+    header h1::after { content: ""; display: block; width: 96px; height: 4px; margin: 14px auto 18px; background: linear-gradient(to right,#050505 0 33.333%,#c91d25 33.333% 66.666%,#d4b879 66.666% 100%); }
+    .brand { position: relative; border-color: #d4b879; }
+    .brand::after { content: ""; position: absolute; bottom: 12px; left: calc(50% - 16px); width: 32px; height: 3px; background: #c91d25; }
+    .brand:hover, .brand:focus-visible { border-color: #e74b50; }
+    .vcard-link:focus-visible { outline: 2px solid #e74b50; outline-offset: 3px; }
+    .concept h2::after { content: ""; display: block; width: 32px; height: 3px; margin: 10px auto; background: #c91d25; }
+</style>
 </head>
 
 <body>
