@@ -186,7 +186,7 @@
     <section class="concept" id="partnerfahrzeuge">
       <h2>Fahrzeug anbieten</h2>
       <p>Unser Fahrzeugmarkt steht Privatpersonen, Werkstätten und Händlern offen. Externe Angebote werden mit dem tatsächlichen Verkäufer gekennzeichnet.</p>
-      <p>Derzeit sind noch keine externen Angebote freigegeben.</p><p><a class="vcard-link" href="mailto:info@jung-consult.de?subject=Fahrzeugangebot">Fahrzeug zur Veröffentlichung anfragen</a></p>
+      <p>Ein erstes externes Fahrzeugangebot ist jetzt verfügbar: <a href="fahrzeug.html?id=2026-12-18-vw-passat-b1" style="color:#d4b879">Volkswagen Passat B1</a>.</p><p><a class="vcard-link" href="mailto:info@jung-consult.de?subject=Fahrzeugangebot">Fahrzeug zur Veröffentlichung anfragen</a></p>
     </section>
 
     <section class="concept">
@@ -269,10 +269,12 @@ async function ladeFahrzeuge() {
       } else if (auto.preis != null) {
         const preis = document.createElement("p");
         preis.textContent =
-          Number(auto.preis).toLocaleString("de-DE") + " €";
+          Number(auto.preis).toLocaleString("de-DE") + " €" + (auto.preisart ? " " + auto.preisart : "");
         karte.appendChild(preis);
       }
 
+      if (auto.anbieter) { const anbieter = document.createElement('p'); anbieter.textContent = auto.anbieter; karte.appendChild(anbieter); }
+      if (auto.id) { const link = document.createElement('a'); link.className = 'vcard-link'; link.href = 'fahrzeug.html?id=' + encodeURIComponent(auto.id); link.textContent = 'Fahrzeug ansehen'; karte.appendChild(link); }
       bereich.appendChild(karte);
     }
 

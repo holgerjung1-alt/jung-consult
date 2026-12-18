@@ -21,5 +21,32 @@
       "/media/IMG_3732.jpg"
     ],
     "id": "2026-11-26-jeep-wrangler"
+  },
+  {
+    "id": "2026-12-18-vw-passat-b1",
+    "titel": "Volkswagen Passat B1",
+    "marke": "Volkswagen",
+    "modell": "Passat B1",
+    "baujahr": 1975,
+    "erstzulassung": "03/1975",
+    "kilometerstand": 72318,
+    "kraftstoffart": "Benzin",
+    "leistung_ps": 54,
+    "farbe": "Blau Metallic",
+    "preis": 4000,
+    "preisart": "VB",
+    "veroeffentlicht": true,
+    "verkauft": false,
+    "anbieter": "Privatanbieter – externes Fahrzeugangebot",
+    "beschreibung": "VW Passat aus dem März 1975. Nach Angaben des Anbieters seit 2008 in seinem Besitz, angemeldet und nach Absprache zur Probefahrt verfügbar. Die Übergabe erfolgt abgemeldet. Fahrtenbuch, Serviceheft und Bedienungsanleitung sind laut Anbieter vorhanden. Auf den Fotos sind altersbedingte Gebrauchsspuren erkennbar. Eine eigene technische Prüfung durch jung-consult steht noch aus.",
+    "fotos": [
+      "/media/passat-b1-07.jpg",
+      "/media/passat-b1-10.jpg",
+      "/media/passat-b1-11.jpg",
+      "/media/passat-b1-02.jpg",
+      "/media/passat-b1-04.jpg",
+      "/media/passat-b1-05.jpg",
+      "/media/passat-b1-08.jpg"
+    ]
   }
 ]

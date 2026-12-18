@@ -75,7 +75,7 @@
 <body>
 
 <header>
-  <p><a href="javascript:history.back()">
+  <p><a href="fahrzeugmarkt.html">
     ← Zurück
   </a></p>
   <h1 id="titel">Fahrzeug wird geladen ...</h1>
@@ -128,6 +128,7 @@ async function ladeFahrzeug() {
         const bild = document.createElement("img");
         bild.src = foto;
         bild.alt = auto.titel || "Fahrzeug";
+        bild.loading = "lazy";
         bilder.appendChild(bild);
       }
 
@@ -141,6 +142,11 @@ async function ladeFahrzeug() {
       ["Hersteller", auto.marke],
       ["Modell", auto.modell],
       ["Baujahr", auto.baujahr],
+      ["Erstzulassung", auto.erstzulassung],
+      ["Kraftstoff", auto.kraftstoffart],
+      ["Leistung", auto.leistung_ps != null ? auto.leistung_ps + " PS" : null],
+      ["Farbe", auto.farbe],
+      ["Anbieter", auto.anbieter],
       ["Kilometerstand",
         auto.kilometerstand != null
           ? Number(auto.kilometerstand)
@@ -166,11 +172,18 @@ async function ladeFahrzeug() {
       status.textContent = "Verkauft";
     } else if (auto.preis != null) {
       status.textContent =
-        Number(auto.preis).toLocaleString("de-DE") + " €";
+        Number(auto.preis).toLocaleString("de-DE") + " €" + (auto.preisart ? " " + auto.preisart : "");
     }
 
     daten.appendChild(status);
     inhalt.appendChild(daten);
+    if (auto.anbieter && !auto.verkauft) {
+      const kontakt = document.createElement("a");
+      kontakt.href = "mailto:info@jung-consult.de?subject=" + encodeURIComponent("Anfrage: " + auto.titel);
+      kontakt.textContent = "Fahrzeug anfragen";
+      kontakt.style.color = "#d4b879";
+      daten.appendChild(kontakt);
+    }
 
     for (const [ueberschrift, text] of [
       ["Fahrzeugbeschreibung", auto.beschreibung],
