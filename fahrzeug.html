@@ -106,7 +106,7 @@ async function ladeFahrzeug() {
   }
 
   try {
-    const antwort = await fetch("fahrzeuge.json");
+    const antwort = await fetch("fahrzeuge.json", {cache:"no-store"});
     if (!antwort.ok) throw new Error("Ladefehler");
 
     const fahrzeuge = await antwort.json();

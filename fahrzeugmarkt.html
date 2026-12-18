@@ -229,7 +229,7 @@
 <script>
 async function ladeFahrzeuge() {
   try {
-    const antwort = await fetch("fahrzeuge.json");
+    const antwort = await fetch("fahrzeuge.json", {cache:"no-store"});
     if (!antwort.ok) return;
 
     const fahrzeuge = await antwort.json();
