@@ -4,7 +4,7 @@
     "marke": "Porsche",
     "modell": "996",
     "baujahr": 2001,
-    "veroeffentlicht": true,
+    "veroeffentlicht": false,
     "verkauft": false,
     "beschreibung": "Motorrevision ",
     "fotos": [
@@ -15,7 +15,7 @@
   {
     "titel": "Jeep Wrangler",
     "marke": "Jeep",
-    "veroeffentlicht": true,
+    "veroeffentlicht": false,
     "verkauft": false,
     "fotos": [
       "/media/IMG_3732.jpg"
