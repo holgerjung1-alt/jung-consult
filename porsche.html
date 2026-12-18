@@ -91,7 +91,7 @@ async function ladePorsche() {
   const bereich = document.getElementById("fahrzeuge");
 
   try {
-    const antwort = await fetch("fahrzeuge.json");
+    const antwort = await fetch("fahrzeuge.json", {cache:"no-store"});
     if (!antwort.ok) throw new Error("Ladefehler");
 
     const alle = await antwort.json();
