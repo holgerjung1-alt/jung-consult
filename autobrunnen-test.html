@@ -1,24 +1,113 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Der Autobrunnen</title><style>*{box-sizing:border-box}body{font:18px Arial,sans-serif;max-width:640px;margin:auto;padding:24px;color:#171717}header{border-bottom:3px solid;padding:12px 0}h1{font-size:30px}button,input{font:inherit;background:white;color:inherit;border:1px solid;padding:16px;width:100%;margin:5px 0;text-align:left;border-radius:0}button:focus{background:#171717;color:white}footer{border-top:1px solid;margin-top:24px;padding-top:12px;font-size:13px}</style><header>jung-consult</header><h1>DER AUTOBRUNNEN</h1><main id="a"></main><footer>Testprototyp 0.2 · Keine Datenübertragung</footer><script>
-const a=document.querySelector('#a');let r={},trail=[],current='start';
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Der Autobrunnen</title>
+<style>
+*{box-sizing:border-box}body{font:18px/1.45 Arial,sans-serif;max-width:640px;margin:auto;padding:24px;color:#171717;background:#fff}header{border-bottom:3px solid;padding:12px 0}h1{font-size:clamp(25px,6vw,30px);line-height:1.15}h2{font-size:24px;line-height:1.25}h3{font-size:21px;margin:6px 0}button,input{font:inherit;background:white;color:inherit;border:1px solid;padding:15px;width:100%;margin:5px 0;text-align:left;border-radius:0}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #171717;outline-offset:3px}button.primary{background:#171717;color:white}button:disabled{opacity:.55;cursor:default}footer{border-top:1px solid;margin-top:24px;padding-top:12px;font-size:13px}small,.muted{color:#555;font-size:14px}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}article{border-top:2px solid;padding:16px 0;margin-top:14px}article p{margin:6px 0}.amount{font-size:23px;font-weight:bold}.notice{border-left:3px solid;padding-left:12px}.photo{display:block;width:100%;max-height:300px;object-fit:contain;background:#f4f4f4;margin-top:12px}.profile{font-size:15px}.profile p{margin:3px 0 12px}.secondary{font-size:16px}.error{font-size:15px;color:#9a211c}button:active{background:#171717;color:white}
+</style>
+</head>
+<body><header>jung-consult</header><h1>DER AUTOBRUNNEN</h1><main id="a"></main><footer>Testprototyp 0.3 · Suchprofil bleibt auf diesem Gerät</footer>
+<script>
+'use strict';
+const a=document.querySelector('#a');let r={},trail=[],current='start',inventory=[],requestId=0;
+const API='https://xcnrzpwctllrdljaezcp.supabase.co/rest/v1/';
+const KEY='sb_publishable_ZvXv1ayfSkRVbTxx6RSUTg_UiL_cTBf';
+const OPEN='Das ist mir egal.';
+const brandModels={'Mercedes-Benz':['A-Klasse','B-Klasse','C-Klasse','E-Klasse','GLA','GLC'],'Volkswagen':['Passat','Golf','Polo','Touran','Tiguan','Touareg','Caddy'],'BMW':['1er','2er','3er','5er','X1','X3','X5'],'Audi':['A1','A3','A4','A6','Q2','Q3','Q5'],'Opel':['Corsa','Astra','Mokka','Insignia'],'Ford':['Fiesta','Focus','Kuga','Mondeo'],'Škoda':['Fabia','Octavia','Superb','Kodiaq'],'Toyota':['Yaris','Corolla','Auris','RAV4']};
 const q={
 start:['Womit möchten Sie beginnen?',['Fahrzeug genauer beschreiben','Über den Preis einsteigen'],''],
-brand:['Bevorzugen Sie eine bestimmte Automarke?',['Mercedes-Benz','BMW','Volkswagen','Audi','Eigene Angabe','Das ist mir egal.'],''],
-model:['Haben Sie ein bestimmtes Modell im Sinn?',['A-Klasse','B-Klasse','C-Klasse','E-Klasse','Eigene Angabe','Das ist mir egal.'],''],
-gear:['Bevorzugen Sie eine bestimmte Getriebeart?',['Ausschließlich Automatik','Vorzugsweise Automatik','Ausschließlich Schaltgetriebe','Vorzugsweise Schaltgetriebe','Das ist mir egal.'],''],
-motor:['Bevorzugen Sie eine bestimmte Motorisierung?',['Benzin','Diesel','Hybrid','Elektro','Das ist mir egal.'],''],
-color:['Haben Sie eine Wunschfarbe?',['Schwarz','Weiß','Silber / Grau','Eigene Angabe','Das ist mir egal.'],''],
+brand:['Bevorzugen Sie eine bestimmte Automarke?',['Mercedes-Benz','BMW','Volkswagen','Audi','Opel','Ford','Škoda','Toyota','Eigene Angabe',OPEN],''],
+model:['Haben Sie ein bestimmtes Modell im Sinn?',['Eigene Angabe',OPEN],''],
+gear:['Bevorzugen Sie eine bestimmte Getriebeart?',['Ausschließlich Automatik','Vorzugsweise Automatik','Ausschließlich Schaltgetriebe','Vorzugsweise Schaltgetriebe',OPEN],''],
+motor:['Bevorzugen Sie eine bestimmte Motorisierung?',['Benzin','Diesel','Hybrid','Elektro','Eigene Angabe',OPEN],''],
+color:['Haben Sie eine Wunschfarbe?',['Schwarz','Weiß','Silber / Grau','Blau','Rot','Eigene Angabe',OPEN],''],
 age:['Welche Vorstellungen haben Sie zum Fahrzeugalter?',['Neu oder fast neu','Bis 5 Jahre','5 bis 10 Jahre','Auch ältere Fahrzeuge','Eigenes Wunschalter oder Zeitraum','Das hängt vom Fahrzeug ab.'],''],
 priority:['Was ist Ihnen wichtiger: niedriger Kilometerstand oder gut dokumentierter technischer Zustand?',['Ein niedriger Kilometerstand ist mir wichtiger.','Ein guter, dokumentierter Zustand ist mir wichtiger.','Beides ist mir wichtig.','Das hängt vom Fahrzeug ab.'],'Der Kilometerstand allein ist weniger aussagekräftig, wenn Wartungshistorie und technischer Zustand gut dokumentiert sind.'],
-mileage:['Welche Laufleistung bevorzugen Sie?',['Möglichst wenig Kilometer','Auch höhere Laufleistung bei gutem Zustand','Eigene Angabe','Das ist mir egal.'],''],
-check:['Ist Ihnen ein Werkstattcheck wichtig?',['Unbedingt erforderlich','Wünschenswert','Das ist mir egal.'],''],
-price:['Haben Sie ein festes Budget oder hängt der Preis vom konkreten Fahrzeug ab?',['Ich habe ein festes Budget.','Ich habe eine grobe Preisvorstellung.','Das hängt vom angebotenen Fahrzeug ab.'],'Ihre Preisvorstellung bleibt vertraulich und wird in diesem Test nicht übertragen.']
+mileage:['Welche Laufleistung bevorzugen Sie?',['Möglichst wenig Kilometer','Auch höhere Laufleistung bei gutem Zustand','Eigene Angabe',OPEN],''],
+check:['Ist Ihnen ein Werkstattcheck wichtig?',['Unbedingt erforderlich','Wünschenswert',OPEN],''],
+price:['Haben Sie ein festes Budget oder hängt der Preis vom konkreten Fahrzeug ab?',['Ich habe ein festes Budget.','Ich habe eine grobe Preisvorstellung.','Das hängt vom angebotenen Fahrzeug ab.'],'Ihre Preisvorstellung bleibt vertraulich. Sie wird nur hier auf Ihrem Gerät für die Suche verwendet.']
 };
-function t(k,s){let e=document.createElement(k);e.textContent=s;a.append(e);return e}function b(s,f){t('button',s).onclick=f}
-function home(){a.replaceChildren();t('h2','Was möchten Sie tun?');['Ich suche ein Auto','Ich möchte ein Auto anbieten','Ich möchte ein Auto tauschen','Ich bin Autohändler'].forEach((s,n)=>b(s,()=>{if(!n){r={};trail=[];current='start';show()}else{a.replaceChildren();t('h2',s);t('p','Dieser Bereich folgt im nächsten Testschritt.');b('Zurück',home)}}))}
+function el(parent,tag,s){const e=document.createElement(tag);if(s!==undefined)e.textContent=s;parent.append(e);return e}
+function t(tag,s){return el(a,tag,s)}
+function button(parent,s,f,cls=''){const e=el(parent,'button',s);e.type='button';e.className=cls;e.onclick=f;return e}
+function b(s,f,cls){return button(a,s,f,cls)}
+function norm(x){return String(x??'').toLocaleLowerCase('de').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ß/g,'ss').replace(/[^a-z0-9]/g,'')}
+function brandKey(x){const n=norm(x);return ['vw','volkswagen'].includes(n)?'volkswagen':['mb','mercedes','mercedesbenz'].includes(n)?'mercedesbenz':n}
+function valid(x){return x&&!/^(Das ist mir egal|Das hängt vom)/.test(x)}
+function answer(x){return String(x??'').replace(/^Eigene Angabe\s*/,'').trim()}
+function make(v){return v.automarken?.name||''}
+function amount(x){const s=String(x??'').trim().toLowerCase().replace(/\s|€/g,'').replace(/euro$/,'');if(/^\d+(?:[.,]\d+)?k$/.test(s))return Number(s.slice(0,-1).replace(',','.'))*1000;if(/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/.test(s))return Number(s.replace(/\./g,'').replace(',','.'));if(/^\d+(?:[.,]\d{1,2})?$/.test(s))return Number(s.replace(',','.'));return null}
+function maxBudget(x){return x?.startsWith('Ich habe ein festes Budget.')?amount(x.slice('Ich habe ein festes Budget.'.length)):null}
+function euro(x){return x==null?'Preis auf Anfrage':new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Number(x))}
+function km(x){return x==null?'Kilometerstand nicht angegeben':new Intl.NumberFormat('de-DE').format(Number(x))+' km'}
+function age(v){const y=Number(v.erstzulassung?.slice(0,4)||v.baujahr);return y?new Date().getFullYear()-y:null}
+function judge(v,p){
+ const missing=[],soft=[];let score=0;
+ if(valid(p.brand)&&brandKey(answer(p.brand))!==brandKey(make(v)))return null;
+ if(valid(p.model)&&!norm(v.modell).includes(norm(answer(p.model))))return null;
+ const budget=maxBudget(p.price);
+ if(budget!==null){if(v.wunschpreis_eur==null)missing.push('Preis muss noch geklärt werden.');else if(Number(v.wunschpreis_eur)>budget)return null}
+ if(p.gear&&/^(Ausschließlich|Vorzugsweise)/.test(p.gear)){
+  const want=p.gear.includes('Automatik')?'automatik':'schalt',got=norm(v.getriebe);
+  if(!got){(p.gear.startsWith('Ausschließlich')?missing:soft).push('Getriebe nicht angegeben.')}
+  else if(!got.includes(want)){if(p.gear.startsWith('Ausschließlich'))return null;soft.push('Abweichende Getriebeart.')}else score+=2;
+ }
+ if(valid(p.motor)){if(!v.kraftstoffart&&!v.motorisierung)soft.push('Motorisierung nicht angegeben.');else if(!norm([v.kraftstoffart,v.motorisierung].join(' ')).includes(norm(answer(p.motor))))soft.push('Abweichende Motorisierung.');else score+=2}
+ if(valid(p.color)){const c=(v.beschreibung||'').match(/(?:^|\n)Farbe\s*:\s*([^\n]+)/i)?.[1];const colors=answer(p.color).split('/').map(norm);if(!c)soft.push('Farbe nicht angegeben.');else if(!colors.some(x=>x&&norm(c).includes(x)))soft.push('Abweichende Farbe.');else score+=1}
+ if(valid(p.age)&&p.age!=='Auch ältere Fahrzeuge'){
+  const n=age(v);if(n==null)soft.push('Fahrzeugalter nicht angegeben.');else if(p.age==='Neu oder fast neu'?(n>2):p.age==='Bis 5 Jahre'?(n>5):p.age==='5 bis 10 Jahre'?(n<5||n>10):false)soft.push('Abweichendes Fahrzeugalter.');
+  else if(p.age.startsWith('Eigenes Wunschalter'))soft.push('Individuellen Alterswunsch bitte mit der Erstzulassung vergleichen.');else score+=1
+ }
+ if(p.check==='Unbedingt erforderlich')missing.push('Ein Werkstattcheck ist noch nicht nachgewiesen.');
+ if(p.check==='Wünschenswert')soft.push('Ein Werkstattcheck ist noch nicht nachgewiesen.');
+ if(p.priority==='Ein guter, dokumentierter Zustand ist mir wichtiger.'||p.priority==='Beides ist mir wichtig.')soft.push('Technischen Zustand und Wartungsnachweise prüfen.');
+ if(p.mileage?.startsWith('Eigene Angabe'))soft.push('Individuellen Kilometerwunsch bitte mit dem Kilometerstand vergleichen.');
+ if(p.priority==='Ein niedriger Kilometerstand ist mir wichtiger.'||p.mileage==='Möglichst wenig Kilometer')score+=v.kilometerstand==null?0:1/(1+v.kilometerstand/100000);
+ return {v,missing,soft,score};
+}
+async function rest(table,params){const url=API+table+'?'+new URLSearchParams(params);const res=await fetch(url,{headers:{apikey:KEY,Accept:'application/json'},cache:'no-store'});if(!res.ok)throw Error('Bestand derzeit nicht erreichbar ('+res.status+')');const data=await res.json();if(!Array.isArray(data))throw Error('Ungültige Bestandsdaten');return data}
+async function loadInventory(){
+ const select='id,modell,erstzulassung,baujahr,wunschpreis_eur,kraftstoffart,motorisierung,kilometerstand,getriebe,leistung_kw,status,beschreibung,instandsetzungen,automarken(name)';
+ const rows=[];for(let offset=0;;offset+=500){const batch=await rest('fahrzeuge',{select,veroeffentlicht:'eq.true',status:'in.(verfuegbar,reserviert)',order:'id.asc',limit:'500',offset:String(offset)});rows.push(...batch);if(batch.length<500)break}
+ inventory=rows;return rows
+}
+function home(){requestId++;a.replaceChildren();t('h2','Was möchten Sie tun?');['Ich suche ein Auto','Ich möchte ein Auto anbieten','Ich möchte ein Auto tauschen','Ich bin Autohändler'].forEach((s,n)=>b(s,()=>{if(!n){r={};trail=[];current='start';show();loadInventory().catch(()=>{})}else{a.replaceChildren();t('h2',s);t('p','Dieser Bereich folgt im nächsten Testschritt.');b('Zurück',home)}}))}
 function sequence(){return r.start==='Über den Preis einsteigen'?['start','price','brand','model','gear','motor','color','priority','mileage','age','check']:['start','brand','model','gear','motor','color','priority','mileage','age','check','price']}
-function next(v){r[current]=v;trail.push(current);let s=sequence();current=s[s.indexOf(current)+1]||'done';if(current==='mileage'&&r.priority==='Ein guter, dokumentierter Zustand ist mir wichtiger.')current='age';show()}
-function back(){if(trail.length){current=trail.pop();delete r[current];show()}else home()}
-function show(){a.replaceChildren();if(current==='done'){t('h2','Ihr Suchprofil');trail.filter(k=>k!=='start').forEach(k=>{t('small',q[k][0]);t('p',r[k])});t('p','Test beendet. Kein Auftrag übermittelt.');b('Zurück',back);b('Zur Startseite',home);return}
-let [title,opts,help]=q[current];t('small','Frage '+(trail.length+1));t('h2',title);if(help)t('p',help);if(current==='priority'){let d=t('details','');let s=document.createElement('summary');s.textContent='Warum ist das wichtig?';d.append(s);let p=document.createElement('p');p.textContent='Ein Fahrzeug mit 200.000 km und belegten Reparaturen kann in besserem Zustand sein als eines mit 140.000 km und Wartungsstau. Auch Kurzstrecken können Verschleiß verursachen. Entscheidend ist die konkrete Prüfung des Fahrzeugs.';d.append(p)}
-if(current==='model'&&r.brand!=='Mercedes-Benz')opts=['Eigene Angabe','Das ist mir egal.'];opts.forEach(s=>b(s,()=>{if(['Eigene Angabe','Eigenes Wunschalter oder Zeitraum','Ich habe ein festes Budget.','Ich habe eine grobe Preisvorstellung.'].includes(s)){a.replaceChildren();t('h2',title);if(help)t('p',help);let x=t('input','');x.placeholder=current==='price'?'Betrag oder Preisspanne in Euro':current==='age'?'z. B. genau 3 Jahre oder 2020–2023':'Ihre Angabe';b('Weiter',()=>{if(x.value.trim())next(s+' '+x.value.trim())});b('Zurück',show)}else next(s)}));b('Zurück',back)}home();
-</script></html>
+function next(v){r[current]=v;trail.push(current);const s=sequence();current=s[s.indexOf(current)+1]||'done';if(current==='mileage'&&r.priority==='Ein guter, dokumentierter Zustand ist mir wichtiger.')current='age';show()}
+function back(){requestId++;if(trail.length){current=trail.pop();delete r[current];show()}else home()}
+function options(k,opts){
+ if(k==='brand')return [...new Set([...opts.slice(0,-2),...inventory.map(make).filter(Boolean),'Eigene Angabe',OPEN])];
+ if(k==='model'){const wanted=brandKey(answer(r.brand)),catalog=Object.entries(brandModels).find(([name])=>brandKey(name)===wanted)?.[1]||[];const live=inventory.filter(v=>!valid(r.brand)||brandKey(make(v))===wanted).map(v=>v.modell).filter(Boolean);return [...new Set([...catalog,...live,'Eigene Angabe',OPEN])]}
+ return opts
+}
+function custom(s,title,help){
+ a.replaceChildren();t('h2',title);if(help)t('p',help);
+ const x=t('input');x.setAttribute('aria-label','Ihre Angabe');x.placeholder=s==='Ich habe ein festes Budget.'?'Höchstbetrag, z. B. 10.000':current==='price'?'z. B. 8.000–10.000 Euro':current==='age'?'z. B. genau 3 Jahre oder 2020–2023':current==='model'?'z. B. Passat':current==='mileage'?'z. B. ungefähr 100.000 km':'Ihre Angabe';if(s==='Ich habe ein festes Budget.')x.inputMode='decimal';const msg=t('p','');msg.className='error';msg.setAttribute('role','alert');
+ const go=()=>{const v=x.value.trim();if(!v){msg.textContent='Bitte geben Sie Ihre Vorstellung ein.';return}if(s==='Ich habe ein festes Budget.'&&!(amount(v)>0)){msg.textContent='Bitte geben Sie einen gültigen Höchstbetrag an, z. B. 10000.';return}next(s+' '+v)};
+ b('Weiter',go,'primary');x.addEventListener('keydown',e=>{if(e.key==='Enter')go()});b('Zurück',show);x.focus()
+}
+function profile(){const d=t('details');d.className='profile';el(d,'summary','Ihr Suchprofil anzeigen');trail.filter(k=>k!=='start').forEach(k=>{el(d,'small',q[k][0]);el(d,'p',r[k])})}
+function car(item,parent){
+ const {v,missing,soft}=item;const card=el(parent,'article');el(card,'h3',[make(v),v.modell].filter(Boolean).join(' '));el(card,'p',euro(v.wunschpreis_eur)).className='amount';el(card,'p',[v.erstzulassung?'EZ '+v.erstzulassung.slice(5,7)+'/'+v.erstzulassung.slice(0,4):v.baujahr?'Baujahr '+v.baujahr:'',km(v.kilometerstand),v.kraftstoffart,v.leistung_kw!=null?v.leistung_kw+' kW':'',v.getriebe].filter(Boolean).join(' · '));el(card,'small',v.status==='reserviert'?'Reserviert':'Verfügbar');
+ if(missing.length)for(const m of missing)el(card,'p',m).className='notice';
+ if(soft.length)for(const m of soft)el(card,'p',m).className='muted';
+ const d=el(card,'details');el(d,'summary','Fahrzeugdetails ansehen');
+ if(v.beschreibung)el(d,'p',v.beschreibung).style.whiteSpace='pre-line';
+ if(v.instandsetzungen)el(d,'p','Dokumentierte Angaben zu Reparaturen: '+v.instandsetzungen).style.whiteSpace='pre-line';
+ el(d,'p','Technischer Zustand und Werkstattcheck sind in diesem Test nicht unabhängig bestätigt.').className='muted';
+ let tried=false;d.addEventListener('toggle',async()=>{if(!d.open||tried)return;tried=true;try{const images=await rest('fahrzeugbilder',{select:'importdaten',fahrzeug_id:'eq.'+v.id,order:'sortierung.asc',limit:'1'});const src=images[0]?.importdaten;if(typeof src==='string'&&/^data:image\/(?:jpeg|jpg|png|webp|avif);base64,/i.test(src)){const img=el(d,'img');img.className='photo';img.alt=[make(v),v.modell].join(' ');img.src=src}}catch(e){tried=false}});
+}
+async function results(){
+ const id=++requestId,p={...r};a.replaceChildren();t('h2','Passende Fahrzeuge werden gesucht …');const status=t('p','Der aktuelle freigegebene Fahrzeugbestand wird geladen.');status.setAttribute('role','status');b('Zurück',back);b('Zur Startseite',home);
+ try{const rows=await loadInventory();if(id!==requestId||current!=='done')return;const found=rows.map(v=>judge(v,p)).filter(Boolean).sort((x,y)=>y.score-x.score);const matches=found.filter(x=>!x.missing.length),pending=found.filter(x=>x.missing.length);a.replaceChildren();t('h2',matches.length===1?'1 passendes Fahrzeug':matches.length+' passende Fahrzeuge');if(matches.length===0)t('p',pending.length?'Für Ihre verbindlichen Anforderungen fehlen bei möglichen Fahrzeugen noch Angaben.':'Zurzeit entspricht kein freigegebenes Fahrzeug Ihren verbindlichen Angaben.');else{t('p','Vorschläge aus dem aktuellen Autobrunnen. Wünsche ohne feste Vorgabe werden nicht als Ausschlusskriterium verwendet.');matches.forEach(x=>car(x,a))}
+ if(pending.length){t('h2','Mögliche Fahrzeuge – noch zu klären');pending.forEach(x=>car(x,a))}
+ t('small',rows.length+' aktuell freigegebene(s) Fahrzeugangebot(e) im Autobrunnen.');profile();b('Suchprofil ändern',back,'primary');b('Zur Startseite',home);t('p','Test: Es wird kein Suchauftrag übermittelt und kein Kontakt ausgelöst.').className='muted';
+ }catch(e){if(id!==requestId||current!=='done')return;a.replaceChildren();t('h2','Fahrzeugbestand momentan nicht erreichbar');t('p','Die Suche konnte nicht abgeschlossen werden. Bitte versuchen Sie es erneut. Ihr Suchprofil bleibt erhalten.');b('Erneut versuchen',results,'primary');b('Zurück',back);b('Zur Startseite',home)}
+}
+function show(){a.replaceChildren();if(current==='done'){results();return}
+ const [title,opts,help]=q[current];t('small','Frage '+(trail.length+1));t('h2',title);if(help)t('p',help);if(current==='priority'){const d=t('details');el(d,'summary','Warum ist das wichtig?');el(d,'p','Ein Fahrzeug mit 200.000 km und belegten Reparaturen kann in besserem Zustand sein als eines mit 140.000 km und Wartungsstau. Auch Kurzstrecken können Verschleiß verursachen. Entscheidend ist die konkrete Prüfung des Fahrzeugs.')}
+ options(current,opts).forEach(s=>b(s,()=>{if(['Eigene Angabe','Eigenes Wunschalter oder Zeitraum','Ich habe ein festes Budget.','Ich habe eine grobe Preisvorstellung.'].includes(s))custom(s,title,help);else next(s)}));b('Zurück',back)
+}
+home();
+</script></body></html>
