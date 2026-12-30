@@ -14,14 +14,16 @@
 img[data-photo][hidden]{display:none!important}.photo-item .remote-marker{position:absolute;right:5px;top:5px;font-size:10px;background:#fff;padding:3px 6px;border-radius:5px;color:#24504c}
 
 .loginScreen{min-height:100dvh;display:grid;place-items:center;padding:24px;background:linear-gradient(150deg,#102d3a 0%,#1b4a56 44%,#f4f7f8 44%)}.loginCard{width:min(100%,460px);padding:32px;overflow:visible}.loginBrand{display:flex;align-items:center;gap:12px;margin-bottom:26px;color:var(--ink)}.loginBrand .mark{border-color:var(--accent)}.loginBrand .mark:before{border-color:var(--accent)}.loginBrand strong{font-size:20px;letter-spacing:-.6px}.loginBrand small{margin-left:auto;color:var(--muted)}.loginCard h1{font-size:32px;letter-spacing:-1px;margin:0 0 10px}.loginCard form{display:grid;gap:14px;margin-top:24px}.field{display:grid;gap:6px;font-size:14px;font-weight:650}.loginMessage{min-height:1.5em;color:var(--muted);font-size:14px;overflow-wrap:anywhere}.legal{font-size:12px;color:var(--muted);margin-top:24px}.connection{color:var(--accent-dark);font-size:13px;font-weight:650;align-self:center;white-space:nowrap}.publishCheck{display:flex;align-items:flex-start;gap:12px;padding:15px;background:#e8f4f1;border-radius:10px;border:1px solid #bdded4;cursor:pointer}.publishCheck input{min-height:auto;width:20px;height:20px;accent-color:var(--accent);margin-top:3px}.publishCheck small{display:block;color:var(--muted);font-size:13px}.publicmark{font-size:11px;color:var(--muted);display:block;margin-top:5px}.detail-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail-gallery img{width:100%;border-radius:8px;max-height:340px;object-fit:contain;background:#f0f4f6}.detail-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.detail-fields div{border-bottom:1px solid var(--line);padding:6px}.detail-fields small{display:block;color:var(--muted)}@media(max-width:580px){.topbar{flex-wrap:wrap}.topbar .actions{gap:6px}.loginCard{padding:23px}.notice{display:grid}.notice .btn{display:flex;margin-left:0}.detail-gallery{grid-template-columns:1fr}.connection{font-size:11px}.page-head .actions .btn{flex:1}}
+.remember-device{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:650;cursor:pointer}.remember-device input{width:20px;height:20px;min-height:20px;margin:2px 0 0;accent-color:var(--accent);flex-shrink:0}.remember-device small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:3px}.loginCard .loginMessage:empty{display:none}.loginCard .loginMessage{padding:10px 12px;border-radius:8px;background:#eef5f4}.loginCard .loginMessage.error{background:#ffefef;color:#a12e2e}
 </style></head><body><div id="loginScreen" class="loginScreen hidden">
   <div class="loginCard panel">
     <div class="loginBrand"><div class="mark"></div><strong>Der Autobrunnen</strong><small>jung-consult</small></div>
     <h1>Händlerportal</h1>
-    <p class="sub">Melde dich mit deiner freigeschalteten E-Mail-Adresse an.</p>
+    <p class="sub">Einmal mit deiner freigeschalteten E-Mail-Adresse anmelden. Danach kannst du den Autobrunnen auf diesem Gerät direkt öffnen.</p>
     <form id="loginForm">
       <label class="field">E-Mail-Adresse<input id="loginEmail" type="email" autocomplete="email" required placeholder="name@firma.de"></label>
-      <button class="btn primary" type="submit" id="loginButton">Anmeldelink per E-Mail erhalten</button>
+      <label class="remember-device"><input id="rememberDevice" type="checkbox" checked><span>Auf diesem Gerät angemeldet bleiben<small>Nur auf einem eigenen oder vertrauenswürdigen Gerät aktivieren. Wenn du das Häkchen entfernst, gilt die Anmeldung nur für den geöffneten Browser-Tab.</small></span></label>
+      <button class="btn primary" type="submit" id="loginButton">Anmeldelink anfordern</button>
     </form>
     <p id="loginMessage" class="loginMessage" role="status"></p>
     <a href="?bestand=jung-consult">Öffentlicher Fahrzeugbestand</a>
@@ -35,7 +37,7 @@ img[data-photo][hidden]{display:none!important}.photo-item .remote-marker{positi
     <div class="side-bottom"><div class="account"><div class="avatar" id="avatar">J</div><div><b id="dealerSide">jung-consult</b><small id="accountSide" style="display:block">Fahrzeugbestand</small></div></div><small>Der Autobrunnen · jung-consult</small></div>
   </aside>
   <div class="content">
-    <header class="topbar"><div class="breadcrumb"><strong id="bread">Händlerportal</strong> / Fahrzeugbestand</div><div class="actions"><select id="dealerSelect" aria-label="Händler auswählen" class="hidden"></select><span id="connection" class="connection">● Verbunden</span><button id="logout" class="btn small hidden">Abmelden</button><a id="openLogin" class="btn small hidden" href="autobrunnen.html">Händler-Login</a></div></header>
+    <header class="topbar"><div class="breadcrumb"><strong id="bread">Händlerportal</strong> / Fahrzeugbestand</div><div class="actions"><select id="dealerSelect" aria-label="Händler auswählen" class="hidden"></select><span id="connection" class="connection">● Verbunden</span><button id="logout" class="btn small hidden" title="Nur auf diesem Gerät abmelden">Abmelden</button><a id="openLogin" class="btn small hidden" href="autobrunnen.html">Händler-Login</a></div></header>
     <main>
       <div class="page-head"><div><h1>Fahrzeugbestand</h1><p class="sub" id="dealerHead"></p></div><div id="privateActions" class="actions hidden"><button id="refresh" class="btn">Aktualisieren</button><button id="exportCsv" class="btn">CSV exportieren</button><button id="addVehicle" class="btn primary">＋ Fahrzeug anlegen</button></div></div>
       <div id="notice" class="notice hidden"><div class="check" aria-hidden="true">✓</div><div><b>Zentral gespeichert</b><p>Entwürfe sind nur für deinen Händlerbereich sichtbar. Erst die Veröffentlichung gibt Fahrzeuge und Bilder für den öffentlichen Bestand frei.</p></div><a id="publicLink" class="btn small" href="?bestand=jung-consult" target="_blank" rel="noopener">Öffentlichen Bestand öffnen</a></div>
@@ -98,6 +100,20 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const publicSlug=new URLSearchParams(location.search).get("bestand"), publicMode=publicSlug!==null;
 let sb,inventory=[],brands=[],memberships=[],dealer=null,user=null,editing=null,draftPhotos=[],view=publicMode?"grid":"list",page=1,busy=false,loadId=0,toastTimer;
+const REMEMBER_KEY="autobrunnen-remember-device-v1";
+const AUTH_KEY="autobrunnen-auth-v1";
+let rememberMode=true,readyForAuthEvents=false,openingPortal=false;
+function browserStorageReady(storage){try{const key="autobrunnen-storage-test";storage.setItem(key,"1");storage.removeItem(key);return true}catch{return false}}
+function getRememberMode(){try{return localStorage.getItem(REMEMBER_KEY)!=="no"}catch{return false}}
+function setRememberMode(value){try{localStorage.setItem(REMEMBER_KEY,value?"yes":"no");return true}catch{return false}}
+function loginMessage(message,error=false){$("loginMessage").textContent=message;$("loginMessage").classList.toggle("error",error)}
+function clearPrivatePortal(){
+ ++loadId;inventory=[];brands=[];memberships=[];dealer=null;user=null;editing=null;draftPhotos=[];page=1;
+ for(const id of ["vehicleDialog","detailDialog"])if($(id).open)$(id).close();
+ $("vehicleForm").reset();$("photoList").replaceChildren();$("detailContent").replaceChildren();$("results").replaceChildren();$("pagination").replaceChildren();$("brands").replaceChildren();$("dealerSelect").replaceChildren();
+ $("accountSide").textContent="";$("privateActions").classList.add("hidden");$("logout").classList.add("hidden");$("notice").classList.add("hidden");$("dealerSelect").classList.add("hidden");
+ showScreen("loginScreen");
+}
 const pageSize=12, statusNames={ungeprueft:"Ungeprüft",verfuegbar:"Verfügbar",reserviert:"Reserviert",verkauft:"Verkauft"}, statusKeys=Object.fromEntries(Object.entries(statusNames).map(([k,v])=>[v,k])), statusClass={"Ungeprüft":"unchecked","Verfügbar":"available","Reserviert":"reserved","Verkauft":"sold"};
 const numFmt=new Intl.NumberFormat("de-DE"),eurFmt=new Intl.NumberFormat("de-DE",{style:"currency",currency:"EUR",maximumFractionDigits:0});
 const priceFmt=v=>v==null?"Preis auf Anfrage":eurFmt.format(v),kmFmt=v=>v==null?"Nicht angegeben":numFmt.format(v)+" km",ezFmt=v=>/^\d{4}-\d{2}$/.test(v||"")?v.substring(5)+"/"+v.substring(0,4):"Nicht angegeben";
@@ -155,20 +171,63 @@ async function openPortal(){
  }
  const current=await sb.auth.getUser();if(current.error||!current.data?.user){showScreen("loginScreen");return}
  user=current.data.user;const raw=unwrap(await sb.from("haendler_mitglieder").select("haendler_id,haendler(id,name,slug)").eq("benutzer_id",user.id));memberships=raw.map(x=>x.haendler).filter(Boolean);
- if(!memberships.length){await sb.auth.signOut();showScreen("loginScreen");$("loginMessage").textContent="Dieser Zugang ist noch keinem Händler zugeordnet. Bitte wende dich an jung-consult.";return}
+ if(!memberships.length){await sb.auth.signOut({scope:"local"});clearPrivatePortal();loginMessage("Dieser Zugang ist noch keinem Händler zugeordnet. Bitte wende dich an jung-consult.",true);return}
  $("accountSide").textContent=user.email||"Mitarbeiter";$("dealerSelect").innerHTML=memberships.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name)+'</option>').join("");$("dealerSelect").classList.toggle("hidden",memberships.length<2);
  applyDealer(memberships[0]);$("privateActions").classList.remove("hidden");$("notice").classList.remove("hidden");$("logout").classList.remove("hidden");await loadBrands();await loadVehicles();showScreen("portal");
+}
+async function openAfterSignIn(){
+ if(openingPortal||user)return;
+ openingPortal=true;
+ try{await openPortal()}catch(e){fatal("Verbindung fehlgeschlagen: "+(e.message||"Bitte erneut versuchen."))}finally{openingPortal=false}
 }
 async function initialize(){
  try{
   if(!window.supabase)throw Error("Die Anmeldekomponente konnte nicht geladen werden.");
-  sb=window.supabase.createClient(URL_BASE,KEY,{auth:{persistSession:!publicMode,autoRefreshToken:!publicMode,detectSessionInUrl:!publicMode,storageKey:"autobrunnen-auth-v1"}});
-  if(!publicMode)await sb.auth.getSession();
-  await openPortal();
+  if(publicMode){
+   sb=window.supabase.createClient(URL_BASE,KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:"autobrunnen-public-v1"}});
+   await openPortal();return;
+  }
+  const localReady=browserStorageReady(window.localStorage);
+  rememberMode=localReady&&getRememberMode();
+  $("rememberDevice").checked=rememberMode;
+  $("rememberDevice").disabled=!localReady;
+  // A separate storage key isolates temporary sessions from remembered sessions.
+  const storage=rememberMode?window.localStorage:window.sessionStorage;
+  const callbackError=new URLSearchParams(location.hash.slice(1)).get("error")||new URLSearchParams(location.search).get("error");
+  sb=window.supabase.createClient(URL_BASE,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"implicit",storage,storageKey:rememberMode?AUTH_KEY:AUTH_KEY+"-tab"}});
+  sb.auth.onAuthStateChange((event,session)=>{
+   if(!readyForAuthEvents)return;
+   if(event==="SIGNED_OUT"){
+    if(user){clearPrivatePortal();loginMessage("Du bist auf diesem Gerät abgemeldet.")}
+   }else if(event==="SIGNED_IN"&&session?.user){
+    // Avoid invoking Supabase Auth synchronously inside its auth callback.
+    if(user&&user.id!==session.user.id){clearPrivatePortal();setTimeout(()=>location.reload(),0)}
+    else if(!user&&rememberMode&&getRememberMode())setTimeout(()=>openAfterSignIn(),0);
+   }
+  });
+  const result=await sb.auth.getSession();
+  await openAfterSignIn();
+  readyForAuthEvents=true;
+  if(!user&&(callbackError||result.error)){loginMessage("Dieser Anmeldelink ist ungültig oder abgelaufen. Fordere bitte einen neuen an.",true)}
+  else if(!localReady&&!user)loginMessage("Dieser Browser lässt keine dauerhaft gespeicherte Anmeldung zu.");
  }catch(e){fatal("Verbindung fehlgeschlagen: "+(e.message||"Bitte erneut versuchen."))}
 }
-$("loginForm").onsubmit=async e=>{e.preventDefault();$("loginButton").disabled=true;$("loginMessage").textContent="Anmeldelink wird angefordert …";try{unwrap(await sb.auth.signInWithOtp({email:$("loginEmail").value.trim(),options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}}));$("loginMessage").textContent="Bitte öffne den Anmeldelink in deiner E-Mail auf diesem Gerät. Nicht erhalten? Prüfe deinen Spamordner."}catch(e){$("loginMessage").textContent="Anmeldung nicht möglich. Prüfe deine Adresse oder wende dich an jung-consult. "+(e.status===429?"Bitte warte einen Moment.":"")}finally{$("loginButton").disabled=false}};
-$("logout").onclick=async()=>{if(busy)return;try{unwrap(await sb.auth.signOut());inventory=[];dealer=null;user=null;++loadId;showScreen("loginScreen");$("loginMessage").textContent="Du bist abgemeldet.";$("results").replaceChildren()}catch(e){toast("Abmelden fehlgeschlagen.",true)}};
+$("loginForm").onsubmit=async e=>{
+ e.preventDefault();$("loginButton").disabled=true;loginMessage("Anmeldelink wird angefordert …");
+ try{
+  const keep=$("rememberDevice").checked&&!$("rememberDevice").disabled;
+  if(!setRememberMode(keep)&&keep)throw Error("Der Browser kann diese Anmeldung nicht speichern.");
+  unwrap(await sb.auth.signInWithOtp({email:$("loginEmail").value.trim(),options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}}));
+  loginMessage("Die E-Mail wurde angefordert. Öffne den Anmeldelink im selben Browser auf diesem Gerät. "+(keep?"Danach bleibst du dort angemeldet.":"Die Anmeldung gilt nur für den geöffneten Tab.")+" Nicht erhalten? Prüfe den Spamordner.");
+ }catch(e){loginMessage(e.status===429?"Bitte warte einen Moment, bevor du erneut einen Anmeldelink anforderst.":"Anmeldung nicht möglich. Prüfe deine E-Mail-Adresse oder wende dich an jung-consult.",true)}finally{$("loginButton").disabled=false}
+};
+$("logout").onclick=async()=>{
+ if(busy)return;$("logout").disabled=true;
+ try{
+  const result=await sb.auth.signOut({scope:"local"});
+  clearPrivatePortal();loginMessage(result.error?"Du wurdest lokal abgemeldet. Die Bestätigung durch den Server war nicht möglich.":"Du bist auf diesem Gerät abgemeldet.",!!result.error);
+ }catch(e){toast("Abmelden fehlgeschlagen. Bitte erneut versuchen.",true)}finally{$("logout").disabled=false}
+};
 $("dealerSelect").onchange=async()=>{if(busy)return;applyDealer(memberships.find(x=>x.id===$("dealerSelect").value));inventory=[];page=1;renderAll();try{await loadVehicles()}catch(e){toast(e.message,true)}};
 $("refresh").onclick=async()=>{try{await loadVehicles();toast("Bestand aktualisiert.")}catch(e){toast(e.message,true)}};
 function openVehicle(id){
